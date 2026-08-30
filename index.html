@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Places to Visit Before You Die - Reading Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .text-card {
+            transition: all 0.3s ease;
+        }
+        .text-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom Scrollbar for Text Cards */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col">
+
+    <!-- Top Navigation & Controls -->
+    <header class="w-full bg-white shadow-sm px-6 py-4 flex justify-between items-center z-40 relative">
+        <h1 class="text-xl font-semibold text-blue-800">Around the World</h1>
+        
+        <div class="flex items-center gap-6">
+            <!-- System Timer (Toggled via JS) -->
+            <div id="timer-container" class="hidden flex items-center bg-blue-50 px-4 py-2 rounded-lg border border-blue-100 shadow-inner">
+                <div class="flex items-center gap-2 mr-4">
+                    <input type="number" id="timer-mins" value="03" min="0" max="60" class="w-12 text-center text-lg font-bold bg-transparent border-b-2 border-blue-300 focus:outline-none focus:border-blue-600">
+                    <span class="text-lg font-bold">:</span>
+                    <input type="number" id="timer-secs" value="00" min="0" max="59" class="w-12 text-center text-lg font-bold bg-transparent border-b-2 border-blue-300 focus:outline-none focus:border-blue-600">
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-timer-play" class="p-2 bg-green-500 text-white rounded hover:bg-green-600 transition" title="Play">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                    <button id="btn-timer-pause" class="p-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition" title="Pause">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button id="btn-timer-reset" class="p-2 bg-red-500 text-white rounded hover:bg-red-600 transition" title="Reset">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fullscreen Toggle -->
+            <button id="btn-fullscreen" class="text-gray-600 hover:text-blue-600 transition flex items-center gap-2 font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                Fullscreen
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow overflow-hidden relative">
+        
+        <!-- Slide 1: Lead-in -->
+        <div id="slide-1" class="slide active flex-col h-full w-full p-10 items-center justify-center">
+            <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+                <span class="text-sm font-bold text-blue-500 uppercase tracking-wider mb-2 block">Stage 1: Lead-in</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">100 Places to Visit Before You Die</h2>
+                
+                <div class="bg-blue-50 rounded-xl p-6 mb-8 border-l-4 border-blue-500">
+                    <p class="text-xl font-medium text-blue-900">Discuss with a partner: Are these things important in a holiday destination?</p>
+                </div>
+
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-lg text-slate-700">
+                    <li class="flex items-center gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-2xl">🌋</span> Natural wonders (waterfalls, mountains, etc.)
+                    </li>
+                    <li class="flex items-center gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-2xl">🏛️</span> Ancient archaeological sites and great monuments
+                    </li>
+                    <li class="flex items-center gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-2xl">🌉</span> Romantic, historical cities
+                    </li>
+                    <li class="flex items-center gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span class="text-2xl">🏙️</span> Exciting modern cities
+                    </li>
+                    <li class="flex items-center gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200 md:col-span-2">
+                        <span class="text-2xl">🏖️</span> Beautiful beaches and coastline
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 2: Pre-teach Vocab (Meaning) -->
+        <div id="slide-2" class="slide flex-col h-full w-full p-8 items-center justify-center overflow-y-auto custom-scroll">
+            <div class="max-w-6xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+                <span class="text-sm font-bold text-purple-500 uppercase tracking-wider mb-2 block">Stage 2: Vocabulary (Meaning)</span>
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">Match the words to the pictures</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6">
+                    <!-- Image 1 -->
+                    <div class="flex flex-col items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-slate-200 shadow-inner relative">
+                            <img src="remote island.jpg" onerror="this.src='https://placehold.co/400x300/cbd5e1/475569?text=remote+island.jpg'" alt="Isolated Beach" class="w-full h-full object-cover">
+                        </div>
+                        <select class="vocab-select w-full p-2 rounded border border-slate-300 text-sm focus:outline-none focus:border-purple-500" data-answer="remote">
+                            <option value="">Select word...</option>
+                            <option value="turquoise">Turquoise</option>
+                            <option value="extravagant">Extravagant</option>
+                            <option value="remote">Remote</option>
+                            <option value="amphitheater">Amphitheater</option>
+                            <option value="archaeological">Archaeological</option>
+                        </select>
+                    </div>
+                    <!-- Image 2 -->
+                    <div class="flex flex-col items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-slate-200 shadow-inner relative">
+                            <img src="turquoise sea.jpg" onerror="this.src='https://placehold.co/400x300/cbd5e1/475569?text=turquoise+sea.jpg'" alt="Clear Sea" class="w-full h-full object-cover">
+                        </div>
+                        <select class="vocab-select w-full p-2 rounded border border-slate-300 text-sm focus:outline-none focus:border-purple-500" data-answer="turquoise">
+                            <option value="">Select word...</option>
+                            <option value="turquoise">Turquoise</option>
+                            <option value="extravagant">Extravagant</option>
+                            <option value="remote">Remote</option>
+                            <option value="amphitheater">Amphitheater</option>
+                            <option value="archaeological">Archaeological</option>
+                        </select>
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="flex flex-col items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-slate-200 shadow-inner relative">
+                            <img src="extravagant hotel.jpg" onerror="this.src='https://placehold.co/400x300/cbd5e1/475569?text=extravagant+hotel.jpg'" alt="Expensive Hotel" class="w-full h-full object-cover">
+                        </div>
+                        <select class="vocab-select w-full p-2 rounded border border-slate-300 text-sm focus:outline-none focus:border-purple-500" data-answer="extravagant">
+                            <option value="">Select word...</option>
+                            <option value="turquoise">Turquoise</option>
+                            <option value="extravagant">Extravagant</option>
+                            <option value="remote">Remote</option>
+                            <option value="amphitheater">Amphitheater</option>
+                            <option value="archaeological">Archaeological</option>
+                        </select>
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="flex flex-col items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-slate-200 shadow-inner relative">
+                            <img src="Ancient Ruins.jpg" onerror="this.src='https://placehold.co/400x300/cbd5e1/475569?text=Ancient+Ruins.jpg'" alt="Ancient Ruins" class="w-full h-full object-cover">
+                        </div>
+                        <select class="vocab-select w-full p-2 rounded border border-slate-300 text-sm focus:outline-none focus:border-purple-500" data-answer="archaeological">
+                            <option value="">Select word...</option>
+                            <option value="turquoise">Turquoise</option>
+                            <option value="extravagant">Extravagant</option>
+                            <option value="remote">Remote</option>
+                            <option value="amphitheater">Amphitheater</option>
+                            <option value="archaeological">Archaeological</option>
+                        </select>
+                    </div>
+                    <!-- Image 5 -->
+                    <div class="flex flex-col items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-slate-200 shadow-inner relative">
+                            <img src="Amphitheatre.jpg" onerror="this.src='https://placehold.co/400x300/cbd5e1/475569?text=Amphitheatre.jpg'" alt="Circular Ruins" class="w-full h-full object-cover">
+                        </div>
+                        <select class="vocab-select w-full p-2 rounded border border-slate-300 text-sm focus:outline-none focus:border-purple-500" data-answer="amphitheater">
+                            <option value="">Select word...</option>
+                            <option value="turquoise">Turquoise</option>
+                            <option value="extravagant">Extravagant</option>
+                            <option value="remote">Remote</option>
+                            <option value="amphitheater">Amphitheater</option>
+                            <option value="archaeological">Archaeological</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button id="btn-check-vocab" class="bg-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition shadow-md">Check Answers</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Pre-teach Vocab (Form & Pronunciation) -->
+        <div id="slide-3" class="slide flex-col h-full w-full p-10 items-center justify-center">
+            <div class="max-w-5xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+                <span class="text-sm font-bold text-purple-500 uppercase tracking-wider mb-2 block">Stage 2: Vocabulary (Form & Pronunciation)</span>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Listen and Repeat</h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-sm uppercase tracking-wider">
+                                <th class="p-4 rounded-tl-lg">Word (Part of Speech)</th>
+                                <th class="p-4">Pronunciation</th>
+                                <th class="p-4 rounded-tr-lg w-32 text-center">Pronunciation</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-lg">
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="p-4 font-semibold text-slate-800">Remote <span class="text-sm font-normal text-slate-500">(Adjective)</span></td>
+                                <td class="p-4 font-mono text-purple-700">/rɪ<span class="font-bold underline text-purple-900">ˈməʊt</span>/</td>
+                                <td class="p-4 text-center">
+                                    <button class="tts-btn bg-purple-100 text-purple-700 p-3 rounded-full hover:bg-purple-200 transition flex items-center justify-center w-12 h-12 mx-auto" data-word="Remote" title="Play pronunciation">
+                                        <svg class="w-6 h-6 fill-current play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="spinner"></div>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="p-4 font-semibold text-slate-800">Turquoise <span class="text-sm font-normal text-slate-500">(Adjective)</span></td>
+                                <td class="p-4 font-mono text-purple-700"><span class="font-bold underline text-purple-900">ˈtɜː</span>.kwɔɪz/</td>
+                                <td class="p-4 text-center">
+                                    <button class="tts-btn bg-purple-100 text-purple-700 p-3 rounded-full hover:bg-purple-200 transition flex items-center justify-center w-12 h-12 mx-auto" data-word="Turquoise" title="Play pronunciation">
+                                        <svg class="w-6 h-6 fill-current play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="spinner"></div>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="p-4 font-semibold text-slate-800">Extravagant <span class="text-sm font-normal text-slate-500">(Adjective)</span></td>
+                                <td class="p-4 font-mono text-purple-700">/ɪk<span class="font-bold underline text-purple-900">ˈstræv</span>.ə.ɡənt/</td>
+                                <td class="p-4 text-center">
+                                    <button class="tts-btn bg-purple-100 text-purple-700 p-3 rounded-full hover:bg-purple-200 transition flex items-center justify-center w-12 h-12 mx-auto" data-word="Extravagant" title="Play pronunciation">
+                                        <svg class="w-6 h-6 fill-current play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="spinner"></div>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="p-4 font-semibold text-slate-800">Archaeological <span class="text-sm font-normal text-slate-500">(Adjective)</span></td>
+                                <td class="p-4 font-mono text-purple-700">/ˌɑː.ki.ə<span class="font-bold underline text-purple-900">ˈlɒdʒ</span>.ɪ.kəl/</td>
+                                <td class="p-4 text-center">
+                                    <button class="tts-btn bg-purple-100 text-purple-700 p-3 rounded-full hover:bg-purple-200 transition flex items-center justify-center w-12 h-12 mx-auto" data-word="Archaeological" title="Play pronunciation">
+                                        <svg class="w-6 h-6 fill-current play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="spinner"></div>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-4 font-semibold text-slate-800">Amphitheater <span class="text-sm font-normal text-slate-500">(Noun)</span></td>
+                                <td class="p-4 font-mono text-purple-700"><span class="font-bold underline text-purple-900">ˈæm</span>.fɪˌθɪə.tər/</td>
+                                <td class="p-4 text-center">
+                                    <button class="tts-btn bg-purple-100 text-purple-700 p-3 rounded-full hover:bg-purple-200 transition flex items-center justify-center w-12 h-12 mx-auto" data-word="Amphitheater" title="Play pronunciation">
+                                        <svg class="w-6 h-6 fill-current play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <div class="spinner"></div>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Reading for Specific Info -->
+        <div id="slide-4" class="slide flex-col h-full w-full p-10 items-center justify-center">
+            <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center">
+                <span class="text-sm font-bold text-teal-600 uppercase tracking-wider mb-2 block">Stage 3: Scanning</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">Scan the text. Find which place won in each category.</h2>
+                
+                <div class="bg-teal-50 rounded-xl p-8 mb-8 inline-block shadow-inner border border-teal-100">
+                    <ul class="text-left text-xl text-teal-900 space-y-4 font-medium">
+                        <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-teal-200 flex items-center justify-center font-bold text-teal-800">1</span> Natural wonder</li>
+                        <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-teal-200 flex items-center justify-center font-bold text-teal-800">2</span> Ancient wonder</li>
+                        <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-teal-200 flex items-center justify-center font-bold text-teal-800">3</span> Romantic city</li>
+                        <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-teal-200 flex items-center justify-center font-bold text-teal-800">4</span> Modern city</li>
+                        <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-teal-200 flex items-center justify-center font-bold text-teal-800">5</span> Beach</li>
+                    </ul>
+                </div>
+                <p class="text-slate-500 italic">Go to the next slide to see the texts and start the timer.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Text Cards -->
+        <div id="slide-5" class="slide flex-col h-full w-full p-6 bg-slate-100">
+            <span class="text-sm font-bold text-teal-600 uppercase tracking-wider mb-2 block ml-4">The Texts</span>
+            <div class="flex-grow overflow-x-auto overflow-y-hidden custom-scroll flex gap-6 pb-6 px-4">
+                
+                <!-- Text Card 1 -->
+                <div class="text-card min-w-[350px] w-[350px] bg-white rounded-xl shadow-md p-6 border-t-4 border-orange-400 flex flex-col h-full">
+                    <h3 class="font-bold text-xl mb-1">Natural wonder</h3>
+                    <h4 class="text-orange-600 font-semibold mb-4 text-sm border-b pb-2">1st The Grand Canyon, USA</h4>
+                    <div class="overflow-y-auto custom-scroll flex-grow text-slate-700 text-sm leading-relaxed pr-2">
+                        <p>Known to native Americans as the 'Mountain lying down', the Grand Canyon stretches for 443 kilometres where the Colorado River cuts through northwest Arizona. The canyon is a baby by geological standards - only five or six million years old, although the rocks at the bottom are almost two billion years old. It is the incredible colours of these different layers of rock that delight visitors - over five million of them every year. Surprisingly though, after making the long journey there, the average visitor spends only fifteen minutes looking at the Canyon. Even so, visitors should still be careful: every year an average of five people fall over the edge.</p>
+                        <p class="mt-3 italic text-slate-500 text-xs">A viewer's opinion: 'It's just incredible, you feel as if you have died and gone to heaven.'</p>
+                        <div class="mt-4 text-orange-600 font-medium text-xs tracking-tight">
+                            2<sup>nd</sup> Iguazu Falls; Argentina/Brazil 3<sup>rd</sup> Great Barrier Reef, Australia<br>
+                            4<sup>th</sup> Rocky Mountains, Canada 5<sup>th</sup> Victoria Falls; Zimbabwe
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Card 2 -->
+                <div class="text-card min-w-[350px] w-[350px] bg-white rounded-xl shadow-md p-6 border-t-4 border-red-500 flex flex-col h-full">
+                    <h3 class="font-bold text-xl mb-1">Ancient wonder</h3>
+                    <h4 class="text-red-600 font-semibold mb-4 text-sm border-b pb-2">1st Petra, Jordan</h4>
+                    <div class="overflow-y-auto custom-scroll flex-grow text-slate-700 text-sm leading-relaxed pr-2">
+                        <p>The location for a number of Hollywood films, including Indiana Jones and the Last Crusade, the city of Petra was built in rocky cliffs more than 2,000 years ago, and was once an important commercial city. Temples, palaces, and a huge amphitheatre were all cut out of the cliffs, whose amazing colours give the city its rose-red appearance. Historians believe that the citizens of Petra had to abandon it around 551 AD and this incredible archeological site was forgotten by the West, until a Swiss traveller 'rediscovered' it in 1812.</p>
+                        <p class="mt-3 italic text-slate-500 text-xs">A viewer's opinion: 'It's very difficult to imagine how enormous and how splendid it is from photographs - you just have to see it in person. It'll blow your mind!'</p>
+                        <div class="mt-4 text-orange-600 font-medium text-xs tracking-tight">
+                            2<sup>nd</sup> Machu Picchu, Peru 3<sup>rd</sup> The Pyramids, Egypt<br>
+                            4<sup>th</sup> The Great Wall of China 5<sup>th</sup> Angkor Wat, Cambodia
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Card 3 -->
+                <div class="text-card min-w-[350px] w-[350px] bg-white rounded-xl shadow-md p-6 border-t-4 border-pink-400 flex flex-col h-full">
+                    <h3 class="font-bold text-xl mb-1">Romantic city</h3>
+                    <h4 class="text-pink-600 font-semibold mb-4 text-sm border-b pb-2">1st Venice, Italy</h4>
+                    <div class="overflow-y-auto custom-scroll flex-grow text-slate-700 text-sm leading-relaxed pr-2">
+                        <p>What could be more romantic than going down a Venetian canal in a gondola? No wonder Venice is the favourite of lovers all over the world. This unique city is located on 118 flat islands, and has over 200 canals and 400 bridges. Visit the Piazza San Marco, one of the most beautiful squares in the world with its 500-year-old buildings, and marvel at the Basilica of St Mark, and the Doge's Palace, the home of many of Venice's most famous paintings and sculptures.</p>
+                        <p class="mt-3 italic text-slate-500 text-xs">A viewer's opinion: 'Imagine going back in time to a life without cars, where magnificent art and architecture were all around you - this is what you experience when you go to Venice.'</p>
+                        <div class="mt-4 text-orange-600 font-medium text-xs tracking-tight">
+                            2<sup>nd</sup> Prague, Czech Republic 3<sup>rd</sup> Paris, France<br>
+                            4<sup>th</sup> Istanbul, Turkey 5<sup>th</sup> St Petersburg, Russia
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Card 4 -->
+                <div class="text-card min-w-[350px] w-[350px] bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-500 flex flex-col h-full">
+                    <h3 class="font-bold text-xl mb-1">Modern city</h3>
+                    <h4 class="text-blue-600 font-semibold mb-4 text-sm border-b pb-2">1st Las Vegas, USA</h4>
+                    <div class="overflow-y-auto custom-scroll flex-grow text-slate-700 text-sm leading-relaxed pr-2">
+                        <p>A surprising choice as your favourite city, Las Vegas means the 'meadows' in Spanish, but meadows are probably the only thing you can't find here. Even for those who aren't interested in gambling, Las Vegas is one of the most exciting cities in the world. 'The strip', in the centre of town, is five kilometres of the most extravagant hotels you will ever see, including replicas of the Eiffel Tower, the Egyptian Pyramids and ancient Roman Palaces. It uses almost 24,000 kilometres of neon lights! Famous for its 'quickie' weddings (both Elvis Presley and Richard Gere were married here) you can even arrange a 'drive through wedding' and be back in the casinos in an hour!</p>
+                        <p class="mt-3 italic text-slate-500 text-xs">A viewer's opinion: 'There can be no other place like this on earth - it's like entering a cartoon world.'</p>
+                        <div class="mt-4 text-orange-600 font-medium text-xs tracking-tight">
+                            2<sup>nd</sup> Sydney, Australia 3<sup>rd</sup> Hong Kong, China<br>
+                            4<sup>th</sup> New York, USA 5<sup>th</sup> Rio de Janeiro, Brazil
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Card 5 -->
+                <div class="text-card min-w-[350px] w-[350px] bg-white rounded-xl shadow-md p-6 border-t-4 border-green-500 flex flex-col h-full">
+                    <h3 class="font-bold text-xl mb-1">Beach</h3>
+                    <h4 class="text-green-600 font-semibold mb-4 text-sm border-b pb-2">1st Koh Samui, Thailand</h4>
+                    <div class="overflow-y-auto custom-scroll flex-grow text-slate-700 text-sm leading-relaxed pr-2">
+                        <p>A tropical paradise located in the warm blue waters to the southeast of Thailand. Although it is the kingdom's second largest island after Phuket, it was unknown to tourists until a few years ago. Easy to reach from Bangkok, it is covered with coconut trees and brightly-coloured flowers and is surrounded by white sandy beaches and turquoise seas. Whether you want remote beaches, great shopping, first-class restaurants or an exciting night-life, you'll find it on Koh Samui.</p>
+                        <p class="mt-3 italic text-slate-500 text-xs">A viewer's opinion: 'The most perfect paradise island in the Far East - such friendly people and good food! Everyone should go there before they die, but hopefully not at the same time!'</p>
+                        <div class="mt-4 text-orange-600 font-medium text-xs tracking-tight">
+                            2<sup>nd</sup> Whitehaven beach, Great Barrier Reef, Australia<br>
+                            3<sup>rd</sup> Cancun, Mexico 4<sup>th</sup> Boulder's Beach, South Africa<br>
+                            5<sup>th</sup> Bora Bora, French Polynesia
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Slide 6: Answer Key for Scanning -->
+        <div id="slide-6" class="slide flex-col h-full w-full p-10 items-center justify-center overflow-y-auto custom-scroll">
+            <div class="max-w-3xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center mb-6">
+                <span class="text-sm font-bold text-teal-600 uppercase tracking-wider mb-2 block">Answers</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">The Winning Locations</h2>
+                
+                <div class="grid grid-cols-1 gap-4 text-left">
+                    <div class="bg-slate-50 p-4 rounded-lg flex items-center justify-between border-l-4 border-orange-400 shadow-sm">
+                        <span class="font-semibold text-slate-600">Natural wonder</span>
+                        <span class="font-bold text-xl text-slate-800">The Grand Canyon, USA</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg flex items-center justify-between border-l-4 border-red-500 shadow-sm">
+                        <span class="font-semibold text-slate-600">Ancient wonder</span>
+                        <span class="font-bold text-xl text-slate-800">Petra, Jordan</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg flex items-center justify-between border-l-4 border-pink-400 shadow-sm">
+                        <span class="font-semibold text-slate-600">Romantic city</span>
+                        <span class="font-bold text-xl text-slate-800">Venice, Italy</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg flex items-center justify-between border-l-4 border-blue-500 shadow-sm">
+                        <span class="font-semibold text-slate-600">Modern city</span>
+                        <span class="font-bold text-xl text-slate-800">Las Vegas, USA</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg flex items-center justify-between border-l-4 border-green-500 shadow-sm">
+                        <span class="font-semibold text-slate-600">Beach</span>
+                        <span class="font-bold text-xl text-slate-800">Koh Samui, Thailand</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-3xl w-full bg-white rounded-2xl shadow-lg p-6 border border-slate-100">
+                <h3 class="text-lg font-bold text-slate-700 mb-2 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Student Answers (Scratchpad)
+                </h3>
+                <textarea class="w-full min-h-[100px] p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-y text-slate-700 font-medium" placeholder="Type the answers your students decided on here... This text will stay even if you change slides."></textarea>
+            </div>
+        </div>
+
+        <!-- Slide 7: Detailed Task -->
+        <div id="slide-7" class="slide flex-col h-full w-full p-8 items-center justify-center overflow-y-auto custom-scroll">
+            <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+                <span class="text-sm font-bold text-indigo-500 uppercase tracking-wider mb-2 block">Stage 4: Detailed Reading</span>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Read the text again. Find the information to answer the questions.</h2>
+                
+                <p class="text-slate-500 italic mb-4 text-sm text-center">Click on a question box to reveal the answer during OCFB.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="a. The names of two famous people married in Las Vegas." data-answer="Elvis Presley and Richard Gere" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">a. The names of two famous people married in Las Vegas.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="b. The age of the city of Petra." data-answer="More than 2,000 years old" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">b. The age of the city of Petra.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="c. The name of the largest island in Thailand." data-answer="Phuket" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">c. The name of the largest island in Thailand.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="d. Two 'ancient monuments' you can find in Las Vegas." data-answer="Egyptian Pyramids and Roman Palaces" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">d. Two 'ancient monuments' you can find in Las Vegas.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="e. The name of the second most popular natural wonder." data-answer="Iguazu Falls" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">e. The name of the second most popular natural wonder.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="f. Two things you will find in the Doge's Palace." data-answer="Famous paintings and sculptures" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">f. Two things you will find in the Doge's Palace.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="g. The number of people who die falling into the Grand Canyon every year." data-answer="On average, five" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">g. The number of people who die falling into the Grand Canyon every year.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="h. The nationality of the traveller who found Petra about 200 years ago." data-answer="Swiss" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">h. The nationality of the traveller who found Petra about 200 years ago.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="i. Three things you can do on Koh Samui." data-answer="Sunbathe, swim, go shopping, eat, nightlife (Any 3)" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">i. Three things you can do on Koh Samui.</span>
+                    </button>
+                    <button class="interactive-q-btn w-full bg-slate-50 border border-slate-200 p-4 rounded-xl text-left hover:bg-slate-100 transition shadow-sm" data-question="j. The number of bridges in Venice." data-answer="400" onclick="toggleQ(this)">
+                        <span class="font-medium text-slate-700 block">j. The number of bridges in Venice.</span>
+                    </button>
+                </div>
+                
+                <div class="mt-8 bg-indigo-50 p-4 rounded-lg text-indigo-800 text-sm font-medium border border-indigo-100">
+                    <strong>Note:</strong> You do not need to write full, long sentences. Just find the specific details. Look at the text cards on the previous slides or in your book.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Detailed Task Answers -->
+        <div id="slide-8" class="slide flex-col h-full w-full p-8 items-center justify-center overflow-y-auto custom-scroll">
+            <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+                <span class="text-sm font-bold text-indigo-500 uppercase tracking-wider mb-2 block">Answers</span>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Detailed Reading Answers</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-slate-700">
+                    <div class="space-y-4">
+                        <p><strong>a.</strong> <span class="text-indigo-600 font-semibold">Elvis Presley and Richard Gere</span></p>
+                        <p><strong>b.</strong> <span class="text-indigo-600 font-semibold">More than 2,000 years old</span></p>
+                        <p><strong>c.</strong> <span class="text-indigo-600 font-semibold">Phuket</span></p>
+                        <p><strong>d.</strong> <span class="text-indigo-600 font-semibold">Egyptian Pyramids and Roman Palaces</span></p>
+                        <p><strong>e.</strong> <span class="text-indigo-600 font-semibold">Iguazu Falls</span> <em class="text-xs text-slate-400">(from the lists on pg 28)</em></p>
+                    </div>
+                    <div class="space-y-4">
+                        <p><strong>f.</strong> <span class="text-indigo-600 font-semibold">Famous paintings and sculptures</span></p>
+                        <p><strong>g.</strong> <span class="text-indigo-600 font-semibold">On average, five</span></p>
+                        <p><strong>h.</strong> <span class="text-indigo-600 font-semibold">Swiss</span></p>
+                        <p><strong>i.</strong> <span class="text-indigo-600 font-semibold">Sunbathe, swim, go shopping, eat in restaurants, experience nightlife (any 3)</span></p>
+                        <p><strong>j.</strong> <span class="text-indigo-600 font-semibold">400</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Follow-Up Speaking -->
+        <div id="slide-9" class="slide flex-col h-full w-full p-10 items-center justify-center">
+            <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100">
+                <span class="text-sm font-bold text-rose-500 uppercase tracking-wider mb-2 block">Stage 5: Follow-Up Speaking</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Discuss these questions in your groups.</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-rose-50 p-6 rounded-xl border-l-4 border-rose-400 shadow-sm">
+                        <p class="text-xl text-rose-900 font-medium">1. Put the five places in order starting with the one you would most like to visit.</p>
+                    </div>
+                    <div class="bg-rose-50 p-6 rounded-xl border-l-4 border-rose-400 shadow-sm">
+                        <p class="text-xl text-rose-900 font-medium">2. Are there any other places in the world that you have always wanted to go?</p>
+                    </div>
+                    <div class="bg-rose-50 p-6 rounded-xl border-l-4 border-rose-400 shadow-sm">
+                        <p class="text-xl text-rose-900 font-medium">3. Have you been anywhere that you think 'everyone should see before they die'?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Exit Ticket -->
+        <div id="slide-10" class="slide flex-col h-full w-full p-10 items-center justify-center">
+            <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg p-8 border border-slate-100 text-center">
+                <span class="text-sm font-bold text-emerald-500 uppercase tracking-wider mb-2 block">Exit Ticket</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">Self-Assessment Checklist</h2>
+                
+                <p class="text-slate-600 mb-8">Complete the checklist on the screen quietly to yourself.</p>
+
+                <div class="grid grid-cols-1 max-w-md mx-auto gap-4 text-left text-lg text-slate-700">
+                    <label class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg cursor-pointer hover:bg-slate-100 transition border border-slate-200">
+                        <input type="checkbox" class="w-6 h-6 text-emerald-500 rounded border-slate-300 focus:ring-emerald-500">
+                        I can understand the new vocabulary.
+                    </label>
+                    <label class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg cursor-pointer hover:bg-slate-100 transition border border-slate-200">
+                        <input type="checkbox" class="w-6 h-6 text-emerald-500 rounded border-slate-300 focus:ring-emerald-500">
+                        I can scan a text for specific categories quickly.
+                    </label>
+                    <label class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg cursor-pointer hover:bg-slate-100 transition border border-slate-200">
+                        <input type="checkbox" class="w-6 h-6 text-emerald-500 rounded border-slate-300 focus:ring-emerald-500">
+                        I can read for detailed information to answer questions.
+                    </label>
+                </div>
+
+                <div class="mt-10 font-bold text-emerald-600 text-xl">
+                    Thank you for a great lesson!
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="w-full bg-white border-t border-slate-200 px-6 py-4 flex justify-between items-center z-40 relative">
+        <div class="flex flex-col items-start gap-1 w-1/3">
+            <span class="text-xs text-slate-400 font-medium">Created By Mehak Khan</span>
+            <button id="btn-prev" class="px-6 py-2 bg-slate-100 text-slate-600 rounded hover:bg-slate-200 transition disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
+        </div>
+        
+        <div class="w-1/3 flex justify-center pb-1">
+            <select id="slide-selector" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full max-w-[250px] p-2 font-medium cursor-pointer hover:bg-slate-100 transition shadow-sm outline-none text-center">
+                <option value="1">1. Lead-in</option>
+                <option value="2">2. Vocabulary (Meaning)</option>
+                <option value="3">3. Vocabulary (Form & Pronunciation)</option>
+                <option value="4">4. Reading: Scanning</option>
+                <option value="5">5. Reading: Texts</option>
+                <option value="6">6. Scanning Answers</option>
+                <option value="7">7. Detailed Reading</option>
+                <option value="8">8. Detailed Answers</option>
+                <option value="9">9. Follow-Up Speaking</option>
+                <option value="10">10. Exit Ticket</option>
+            </select>
+        </div>
+        
+        <div class="flex justify-end w-1/3 pb-1">
+            <button id="btn-next" class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        let currentSlide = 1;
+        const totalSlides = 10;
+        
+        // Slides where the timer should be visible
+        const timerSlides = [1, 4, 5, 7, 9];
+
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const slideSelector = document.getElementById('slide-selector');
+        const timerContainer = document.getElementById('timer-container');
+
+        function updateSlide() {
+            // Hide all
+            document.querySelectorAll('.slide').forEach(el => el.classList.remove('active'));
+            // Show current
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            
+            // Update Selector
+            slideSelector.value = currentSlide;
+            
+            // Buttons state
+            btnPrev.disabled = currentSlide === 1;
+            btnNext.disabled = currentSlide === totalSlides;
+
+            // Timer visibility
+            if (timerSlides.includes(currentSlide)) {
+                timerContainer.classList.remove('hidden');
+                timerContainer.classList.add('flex');
+            } else {
+                timerContainer.classList.add('hidden');
+                timerContainer.classList.remove('flex');
+            }
+        }
+
+        btnPrev.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        slideSelector.addEventListener('change', (e) => {
+            currentSlide = parseInt(e.target.value);
+            updateSlide();
+        });
+
+        // Keyboard Navigation (Arrow Keys)
+        document.addEventListener('keydown', (e) => {
+            // Prevent triggering when typing in inputs or interacting with selects
+            if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'textarea' || e.target.tagName.toLowerCase() === 'select') return;
+            
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            } else if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        // Initialize
+        updateSlide();
+
+        // --- Fullscreen Logic ---
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        btnFullscreen.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+
+        // --- Timer Logic ---
+        const minsInput = document.getElementById('timer-mins');
+        const secsInput = document.getElementById('timer-secs');
+        const btnPlay = document.getElementById('btn-timer-play');
+        const btnPause = document.getElementById('btn-timer-pause');
+        const btnReset = document.getElementById('btn-timer-reset');
+
+        let countdownInterval;
+        let isPlaying = false;
+        let initialMins = "03";
+        let initialSecs = "00";
+
+        function updateInputs(m, s) {
+            minsInput.value = m.toString().padStart(2, '0');
+            secsInput.value = s.toString().padStart(2, '0');
+        }
+
+        function playTimer() {
+            if (isPlaying) return;
+            
+            let m = parseInt(minsInput.value) || 0;
+            let s = parseInt(secsInput.value) || 0;
+            
+            if (m === 0 && s === 0) return;
+            
+            isPlaying = true;
+            minsInput.disabled = true;
+            secsInput.disabled = true;
+
+            countdownInterval = setInterval(() => {
+                if (s === 0) {
+                    if (m === 0) {
+                        clearInterval(countdownInterval);
+                        isPlaying = false;
+                        minsInput.disabled = false;
+                        secsInput.disabled = false;
+                        // Timer finished visual cue
+                        timerContainer.classList.add('bg-red-100', 'border-red-500');
+                        setTimeout(() => {
+                            timerContainer.classList.remove('bg-red-100', 'border-red-500');
+                        }, 2000);
+                        return;
+                    }
+                    m--;
+                    s = 59;
+                } else {
+                    s--;
+                }
+                updateInputs(m, s);
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!isPlaying) return;
+            clearInterval(countdownInterval);
+            isPlaying = false;
+            minsInput.disabled = false;
+            secsInput.disabled = false;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            minsInput.value = initialMins;
+            secsInput.value = initialSecs;
+        }
+
+        // Save initial values on input change so reset works logically
+        minsInput.addEventListener('change', () => { initialMins = minsInput.value.padStart(2, '0'); minsInput.value = initialMins; });
+        secsInput.addEventListener('change', () => { initialSecs = secsInput.value.padStart(2, '0'); secsInput.value = initialSecs; });
+
+        btnPlay.addEventListener('click', playTimer);
+        btnPause.addEventListener('click', pauseTimer);
+        btnReset.addEventListener('click', resetTimer);
+
+        // --- STREAMING_CHUNK:Implementing Vocabulary Matching Logic ---
+        // Vocab Check Answers
+        const btnCheckVocab = document.getElementById('btn-check-vocab');
+        btnCheckVocab.addEventListener('click', () => {
+            const selects = document.querySelectorAll('.vocab-select');
+            let allCorrect = true;
+            
+            selects.forEach(select => {
+                const correct = select.getAttribute('data-answer');
+                const selected = select.value;
+                
+                select.classList.remove('border-slate-300', 'border-green-500', 'border-red-500', 'bg-green-50', 'bg-red-50');
+                
+                if (selected === correct) {
+                    select.classList.add('border-green-500', 'bg-green-50');
+                } else {
+                    select.classList.add('border-red-500', 'bg-red-50');
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect) {
+                btnCheckVocab.textContent = "Perfect! Well done.";
+                btnCheckVocab.classList.replace('bg-purple-600', 'bg-green-600');
+                btnCheckVocab.classList.replace('hover:bg-purple-700', 'hover:bg-green-700');
+            } else {
+                btnCheckVocab.textContent = "Try again!";
+                setTimeout(() => {
+                    btnCheckVocab.textContent = "Check Answers";
+                }, 2000);
+            }
+        });
+
+        // --- STREAMING_CHUNK:Implementing Interactive Question Box Logic ---
+        function toggleQ(btn) {
+            const span = btn.querySelector('span');
+            const questionText = btn.getAttribute('data-question');
+            const answerText = btn.getAttribute('data-answer');
+            
+            if (span.innerText === questionText) {
+                // Show Answer
+                span.innerHTML = `<span class="text-blue-700 font-bold text-lg">${answerText}</span>`;
+                btn.classList.remove('border-slate-200', 'hover:bg-slate-100');
+                btn.classList.add('border-blue-400', 'bg-blue-50', 'shadow-md');
+            } else {
+                // Show Question
+                span.innerText = questionText;
+                btn.classList.add('border-slate-200', 'hover:bg-slate-100');
+                btn.classList.remove('border-blue-400', 'bg-blue-50', 'shadow-md');
+            }
+        }
+
+        // --- STREAMING_CHUNK:Implementing Gemini TTS API logic... ---
+        // Base64 to ArrayBuffer utility
+        function base64ToArrayBuffer(base64) {
+            var binary_string = window.atob(base64);
+            var len = binary_string.length;
+            var bytes = new Uint8Array(len);
+            for (var i = 0; i < len; i++) {
+                bytes[i] = binary_string.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // PCM to WAV utility (API returns raw signed 16-bit PCM)
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const byteRate = sampleRate * numChannels * 2;
+            const blockAlign = numChannels * 2;
+            const buffer = new ArrayBuffer(44 + pcm16.byteLength);
+            const view = new DataView(buffer);
+
+            const writeString = (view, offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.byteLength, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16.byteLength, true);
+
+            const pcm8 = new Uint8Array(pcm16.buffer);
+            const pcmDataOffset = 44;
+            for (let i = 0; i < pcm8.length; i++) {
+                view.setUint8(pcmDataOffset + i, pcm8[i]);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        // Voice cache to prevent repeated API calls for same word
+        const audioCache = {};
+
+        async function generateTTS(word, btnElement) {
+            const playIcon = btnElement.querySelector('.play-icon');
+            const spinner = btnElement.querySelector('.spinner');
+            
+            // Check cache
+            if (audioCache[word]) {
+                const audio = new Audio(audioCache[word]);
+                audio.play();
+                return;
+            }
+
+            // UI Loading state
+            btnElement.disabled = true;
+            playIcon.style.display = 'none';
+            spinner.style.display = 'block';
+
+            const restoreUI = () => {
+                btnElement.disabled = false;
+                spinner.style.display = 'none';
+                playIcon.style.display = 'block';
+            };
+
+            try {
+                // Formatting payload as per instructions
+                const payload = {
+                    contents: [{
+                        parts: [{ text: word }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Puck" } // Upbeat clear voice
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+                
+                const apiKey = ""; // Left empty so Canvas auto-injects at runtime
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) throw new Error("API Request Failed (Likely running locally without an API key)");
+                
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                    
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    audioCache[word] = audioUrl; // save to cache
+                    
+                    const audio = new Audio(audioUrl);
+                    audio.onended = restoreUI;
+                    audio.play();
+                } else {
+                    throw new Error("Unexpected TTS API response structure");
+                }
+            } catch (error) {
+                console.warn("Falling back to browser built-in TTS:", error);
+                
+                // Fallback for local execution 
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB'; 
+                utterance.rate = 0.85; 
+                utterance.onend = restoreUI;
+                utterance.onerror = restoreUI;
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Attach event listeners to TTS buttons
+        document.querySelectorAll('.tts-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const wordToSpeak = btn.getAttribute('data-word');
+                if(wordToSpeak) {
+                    generateTTS(wordToSpeak, btn);
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
